@@ -20,6 +20,7 @@ Site pessoal de Lucas Marques: Next.js 14 (App Router) + Tailwind, conteúdo em 
 
 - Cores e fontes são tokens em `src/app/globals.css` (`--color-*`, `--font-*`), mapeados em `tailwind.config.ts`. Use `bg-surface`, `text-muted`, `border-line`, `font-sans` etc. Não use cores literais do Tailwind (`bg-gray-100`, `text-slate-400`) nem hex em componentes.
 - A cor do texto vindo de Markdown (classe `prose`) usa os tokens `--color-prose-*`.
+- Foco do teclado: anel global `:focus-visible` (`--color-focus`). Não use `outline: none`; sobre fundo escuro, acrescente `focus-visible:outline-inverse`.
 - Largura da coluna: só em `Container` (`size="wide"` ou `"reading"`). Navegação e redes: só em `siteConfig`.
 - Ao criar um componente que repete um padrão visual, extraia uma primitiva em `src/components/` em vez de copiar classes.
 
@@ -28,6 +29,7 @@ Site pessoal de Lucas Marques: Next.js 14 (App Router) + Tailwind, conteúdo em 
 - Novo post: arquivo `markdown/posts/<slug>.md`. O slug vira a URL (`/<slug>`) e só aceita letras, números e hífen.
 - Não há CMS. Edição é direta nos arquivos.
 - A home é TSX (dados em `src/config/profile.ts`). O about continua em Markdown.
+- Nos projetos, `<!-- TODO: revisar -->` marca texto de rascunho ainda não confirmado pelo autor. O comentário não aparece na página, mas vai no HTML.
 - Posts estão em pt-BR: páginas de post e lista marcam `lang="pt-BR"` e mostram o selo PT-BR.
 - Animações e o diagrama do hero têm CSS próprio no fim de `globals.css`.
 - Geist e Geist Mono são hospedadas no próprio site pelo pacote `geist`: `layout.tsx` só liga as variáveis `--font-geist-*`; a escolha da fonte fica em `--font-sans` e `--font-mono` (`globals.css`).

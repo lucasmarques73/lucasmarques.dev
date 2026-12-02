@@ -22,12 +22,12 @@ export default function ContactSection() {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="break-all hover:underline"
+              className="break-all hover:underline focus-visible:outline-inverse"
             >
               {link.href.replace("https://", "").replace("www.", "")}
             </a>
           ))}
-          <a href={`mailto:${siteConfig.email}`} className="break-all hover:underline">
+          <a href={`mailto:${siteConfig.email}`} className="break-all hover:underline focus-visible:outline-inverse">
             {siteConfig.email}
           </a>
         </div>

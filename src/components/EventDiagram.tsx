@@ -34,6 +34,8 @@ export default function EventDiagram() {
                 i >= 2 ? "dnode-r" : ""
               }`}
               tabIndex={0}
+              role="img"
+              aria-label={`${node.label}: ${node.tip}`}
               data-tip={node.tip}
             >
               {node.label}
