@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 270" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="18" text-anchor="middle">
+  <rect x="1" y="1" width="558" height="268" rx="6" fill="#ffffff" stroke="#b8c4d1"/>
+  <g fill="#f6f8fa" stroke="#0f1b2a">
+    <rect x="24" y="32" width="136" height="76" rx="3"/>
+    <rect x="400" y="32" width="136" height="76" rx="3"/>
+    <rect x="212" y="166" width="136" height="76" rx="3"/>
+  </g>
+  <rect x="212" y="32" width="136" height="76" rx="3" fill="#1d5668"/>
+  <path d="M160 70h42M348 70h42M280 108v48M92 108v96h110" stroke="#1d5668" stroke-width="2" fill="none"/>
+  <path d="M202 64l10 6-10 6zM390 64l10 6-10 6zM274 156l6 10 6-10zM202 198l10 6-10 6z" fill="#1d5668"/>
+  <g fill="#0f1b2a">
+    <text x="92" y="65">React</text>
+    <text x="92" y="87">PWA</text>
+    <text x="468" y="65">Firebase</text>
+    <text x="468" y="87">(data)</text>
+    <text x="280" y="199">Google</text>
+    <text x="280" y="221">OAuth</text>
+  </g>
+  <g fill="#ffffff">
+    <text x="280" y="65">Netlify</text>
+    <text x="280" y="87">Functions</text>
+  </g>
+  <g fill="#4b5a6d" font-size="16" text-anchor="start">
+    <text x="104" y="194">sign in</text>
+    <text x="294" y="142">verify token</text>
+  </g>
+</svg>

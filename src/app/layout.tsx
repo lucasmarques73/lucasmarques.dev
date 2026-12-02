@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/react";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { GeistMono } from "geist/font/mono";
+import { GeistSans } from "geist/font/sans";
 
 import "./globals.css";
 import "./dracula.css";
 import { siteConfig } from "@/config/site";
-import Container from "@/components/Container";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -22,10 +23,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang={siteConfig.locale}>
-      <body className="flex flex-col min-h-screen">
+    <html
+      lang={siteConfig.locale}
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
+    >
+      <body className="flex min-h-screen flex-col">
         <Header />
-        <Container>{children}</Container>
+        <main className="flex-1">{children}</main>
         <Footer />
         <SpeedInsights />
         <Analytics />

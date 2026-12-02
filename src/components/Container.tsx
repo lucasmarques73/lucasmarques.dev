@@ -1,8 +1,31 @@
-import type { ReactNode } from "react";
+import type { ElementType, ReactNode } from "react";
 
-/** Coluna principal do site. A largura de leitura é definida só aqui. */
-export default function Container({ children }: { children: ReactNode }) {
+/**
+ * Largura da coluna principal. É o único lugar onde ela é definida.
+ * - "wide": home, header e footer.
+ * - "reading": lista do blog, posts, projetos e currículo.
+ */
+const sizes = {
+  wide: "max-w-[1160px]",
+  reading: "max-w-[800px]",
+} as const;
+
+type ContainerProps = {
+  children: ReactNode;
+  size?: keyof typeof sizes;
+  as?: ElementType;
+  className?: string;
+};
+
+export default function Container({
+  children,
+  size = "reading",
+  as: Tag = "div",
+  className = "",
+}: ContainerProps) {
   return (
-    <main className="mx-auto sm:max-w-2xl px-6 max-w-full">{children}</main>
+    <Tag className={`mx-auto w-full px-5 sm:px-8 ${sizes[size]} ${className}`}>
+      {children}
+    </Tag>
   );
 }

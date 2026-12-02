@@ -22,6 +22,8 @@ export type ProjectSummary = {
   image: string;
   date: string | null;
   category: string | null;
+  /** Tem screenshot própria e aparece na home. */
+  featured: boolean;
 };
 
 export type Project = ProjectSummary & { content: string };

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { siteConfig, type SocialLink } from "@/config/site";
+import Container from "./Container";
 
 const icons: Record<SocialLink["id"], ReactNode> = {
   github: (
@@ -48,23 +49,28 @@ const icons: Record<SocialLink["id"], ReactNode> = {
 export default function Footer() {
   return (
     <footer className="mt-auto">
-      <div className="border-t border-line mt-12 py-2 flex flex-col items-center">
-        <h3>Criado por {siteConfig.name}</h3>
-        <div className="flex flex-row ">
-          {siteConfig.socials.map((social) => (
-            <a
-              key={social.id}
-              target="_blank"
-              title={social.title}
-              rel="noopener noreferrer"
-              className="p-2"
-              href={social.href}
-            >
-              {icons[social.id]}
-              <span className="sr-only">{social.label}</span>
-            </a>
-          ))}
-        </div>
+      <div className="mt-20 border-t border-line-soft py-6">
+        <Container
+          size="wide"
+          className="flex flex-col items-center gap-2 text-sm text-muted"
+        >
+          <p>© {siteConfig.name}</p>
+          <div className="flex flex-row">
+            {siteConfig.socials.map((social) => (
+              <a
+                key={social.id}
+                target="_blank"
+                title={social.title}
+                rel="noopener noreferrer"
+                className="p-2 transition-colors hover:text-accent"
+                href={social.href}
+              >
+                {icons[social.id]}
+                <span className="sr-only">{social.label}</span>
+              </a>
+            ))}
+          </div>
+        </Container>
       </div>
     </footer>
   );

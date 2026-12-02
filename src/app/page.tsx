@@ -1,19 +1,29 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import Prose from "@/components/Prose";
-import { getPage, getPageSummary } from "@/content";
+import ContactSection from "@/components/ContactSection";
+import ExperienceSection from "@/components/ExperienceSection";
+import Hero from "@/components/Hero";
+import ProjectsSection from "@/components/ProjectsSection";
+import StackSection from "@/components/StackSection";
+import { getProjectSummaries } from "@/content";
 import { buildMetadata } from "@/lib/metadata";
 
-export function generateMetadata(): Metadata {
-  const page = getPageSummary("home");
-  if (!page) notFound();
+export const metadata: Metadata = buildMetadata({
+  title: "Senior Software Engineer",
+  description:
+    "Senior Software Engineer focused on backend, software architecture and AI. 8+ years building scalable cloud-native applications with Node.js, TypeScript and AWS.",
+  path: "/",
+});
 
-  return buildMetadata({ ...page, path: "/" });
-}
+export default function Home() {
+  const projects = getProjectSummaries().filter((project) => project.featured);
 
-export default async function Home() {
-  const page = await getPage("home");
-  if (!page) notFound();
-
-  return <Prose html={page.content} />;
+  return (
+    <>
+      <Hero />
+      <ExperienceSection />
+      <ProjectsSection projects={projects} />
+      <StackSection />
+      <ContactSection />
+    </>
+  );
 }

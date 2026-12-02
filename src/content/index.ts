@@ -135,6 +135,7 @@ function toProjectSummary(slug: string, { data }: Entry): ProjectSummary {
     image: text(data.image),
     date: date ? date.toISOString() : null,
     category: optionalText(data.category),
+    featured: data.featured === true,
   };
 }
 

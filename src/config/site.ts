@@ -21,6 +21,7 @@ type SiteConfig = {
   name: string;
   url: string;
   locale: string;
+  email: string;
   nav: NavItem[];
   socials: SocialLink[];
 };
@@ -28,11 +29,14 @@ type SiteConfig = {
 export const siteConfig: SiteConfig = {
   name: "Lucas Marques",
   url: "https://lucasmarques.dev",
-  locale: "pt-BR",
+  locale: "en",
+  email: "lucasmarques73@hotmail.com",
   nav: [
+    { label: "Experience", href: "/#experience" },
+    { label: "Projects", href: "/#projects" },
+    { label: "Stack", href: "/#stack" },
     { label: "Blog", href: "/blog" },
-    { label: "Projects", href: "/projects" },
-    { label: "CV", href: "/about" },
+    { label: "Contact", href: "/#contact" },
     {
       label: "Download CV",
       href: "/assets/resume/lucas-marques.en.pdf",
