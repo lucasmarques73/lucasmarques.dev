@@ -7,7 +7,7 @@ export default function ExperienceSection() {
   const lastIndex = experience.length - 1;
 
   return (
-    <Container size="wide" as="section" className="pb-10 pt-14 sm:pt-44">
+    <Container size="wide" as="section" className="pb-16 pt-14 sm:pb-24 sm:pt-44">
       <div id="experience" className="flex scroll-mt-8 flex-wrap gap-x-20 gap-y-12">
         <div className="min-w-0 flex-[0_1_320px]">
           <SectionHeading eyebrow="Experience" title="Where I've built things">

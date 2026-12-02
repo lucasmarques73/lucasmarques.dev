@@ -7,7 +7,7 @@ const links = siteConfig.socials.filter((s) => s.id !== "twitter");
 /** Bloco escuro de contato no fim da home. */
 export default function ContactSection() {
   return (
-    <Container size="wide" as="section" className="pt-16 sm:pt-24">
+    <Container size="wide" as="section" className="pb-4 sm:pb-8">
       <div
         id="contact"
         className="flex scroll-mt-8 flex-wrap items-end justify-between gap-x-16 gap-y-8 rounded-md bg-fg px-6 py-10 text-inverse sm:px-12 sm:py-16"
