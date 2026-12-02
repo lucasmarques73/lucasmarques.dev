@@ -4,7 +4,6 @@ import type { ProjectSummary } from "@/content";
 
 /**
  * Cartão de projeto (home e /projects). Só a imagem se mexe no hover.
- * Projetos sem screenshot (featured = false) mostram o logo centralizado.
  */
 export default function ProjectCard({
   project,
@@ -25,7 +24,7 @@ export default function ProjectCard({
           fill
           priority={priority}
           sizes="(min-width: 1024px) 560px, 100vw"
-          className={project.featured ? "object-cover" : "object-contain p-16"}
+          className="object-cover"
         />
       </div>
       <h3 className="mt-5 text-[21px] font-semibold tracking-[-0.02em] sm:text-2xl">

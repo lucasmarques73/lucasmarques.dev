@@ -4,7 +4,6 @@ category: projects
 title: Clone Spotify Playlists
 description: Clone any public Spotify playlist to your account, with the option to choose which tracks to include.
 image: /assets/img/clone-spotify-playlists.png
-featured: true
 date: 2020-08-19
 ---
 
