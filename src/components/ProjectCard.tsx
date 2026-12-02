@@ -6,17 +6,24 @@ import type { ProjectSummary } from "@/content";
  * Cartão de projeto (home e /projects). Só a imagem se mexe no hover.
  * Projetos sem screenshot (featured = false) mostram o logo centralizado.
  */
-export default function ProjectCard(project: ProjectSummary) {
+export default function ProjectCard({
+  project,
+  priority = false,
+}: {
+  project: ProjectSummary;
+  priority?: boolean;
+}) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="card group block min-w-0 flex-[1_1_440px]"
+      className="card group block min-w-0"
     >
       <div className="shot relative aspect-[3/2] overflow-hidden rounded-md border border-line-soft bg-surface-alt transition-shadow group-hover:shadow-lg">
         <Image
           src={project.image}
           alt={`${project.title} screenshot`}
           fill
+          priority={priority}
           sizes="(min-width: 1024px) 560px, 100vw"
           className={project.featured ? "object-cover" : "object-contain p-16"}
         />

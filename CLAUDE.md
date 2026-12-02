@@ -14,7 +14,7 @@ Site pessoal de Lucas Marques: Next.js 14 (App Router) + Tailwind, conteúdo em 
 - `src/config/site.ts` — nome, URL, e-mail, navegação e redes. Componentes leem daqui.
 - `src/config/profile.ts` — textos da home: título, números, diagrama, experiência e stack.
 - `src/lib/metadata.ts` — `buildMetadata()`. Toda página usa; não monte `openGraph` à mão.
-- `src/components/` — primitivas: `Container` (largura), `Eyebrow`, `SectionHeading`, `ButtonLink`, `BackLink`, `LangBadge`, `Notice`, `Prose` (HTML do Markdown), `ContentHeader`. Home: `Hero`, `EventDiagram`, `ExperienceSection`, `ProjectsSection`/`ProjectCard`, `StackSection`, `ContactSection`. Blog: `PostList`. `Header` e `Footer` ficam no layout.
+- `src/components/` — primitivas: `Container` (largura), `Eyebrow`, `SectionHeading`, `ButtonLink`, `BackLink`, `LangBadge`, `Notice`, `Prose` (HTML do Markdown), `ContentHeader`. Home: `Hero`, `EventDiagram`, `ExperienceSection`, `ProjectsSection`/`ProjectGrid`/`ProjectCard`, `StackSection`, `ContactSection`. Blog: `PostList`. `Header` e `Footer` ficam no layout.
 
 ## Regras de layout
 

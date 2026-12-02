@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Container from "@/components/Container";
 import Eyebrow from "@/components/Eyebrow";
-import ProjectCard from "@/components/ProjectCard";
+import ProjectGrid from "@/components/ProjectGrid";
 import { getProjectSummaries } from "@/content";
 import { buildMetadata } from "@/lib/metadata";
 
@@ -24,11 +24,7 @@ export default function Projects() {
       <p className="mt-5 max-w-[560px] text-lg text-muted">
         Small products I design, build and run end to end.
       </p>
-      <div className="mt-10 flex flex-wrap gap-x-8 gap-y-10">
-        {projects.map((project) => (
-          <ProjectCard key={project.slug} {...project} />
-        ))}
-      </div>
+      <ProjectGrid projects={projects} priority />
     </Container>
   );
 }
