@@ -1,60 +1,48 @@
-import Page from "@/components/Page";
-import PostHeader from "@/components/PostHeader";
-import { Post as PostType, getAllPosts, getContentBySlug } from "@/repository";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import ContentHeader from "@/components/ContentHeader";
+import Notice from "@/components/Notice";
+import Prose from "@/components/Prose";
+import { getPost, getPostSummaries, getPostSummary } from "@/content";
+import { buildMetadata } from "@/lib/metadata";
 
-type BlogProps = {
-  params: {
-    slug: string;
-  };
+type PostPageProps = {
+  params: { slug: string };
 };
 
-export async function generateMetadata({
-  params: { slug },
-}: BlogProps): Promise<Metadata> {
-  const data = await getContentBySlug<PostType>("posts", slug);
+// Só os posts de /markdown/posts existem; qualquer outro caminho é 404.
+export const dynamicParams = false;
 
-  if (!data.slug) {
-    notFound();
-  }
-
-  return {
-    title: data.title,
-    description: data.description,
-    openGraph: {
-      url: `https://lucasmarques.dev/${slug}`,
-      title: `${data.title} | Lucas Marques`,
-      description: data.description,
-      images: [
-        {
-          url: `https://lucasmarques-dev.vercel.app/api/og?title=${encodeURIComponent(
-            data.title,
-          )}`,
-          alt: `${data.title}`,
-        },
-      ],
-    },
-  };
+export function generateStaticParams() {
+  return getPostSummaries().map(({ slug }) => ({ slug }));
 }
 
-export async function generateStaticParams() {
-  const posts = await getAllPosts();
+export function generateMetadata({ params }: PostPageProps): Metadata {
+  const post = getPostSummary(params.slug);
+  if (!post) notFound();
 
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
+  return buildMetadata({
+    title: post.title,
+    description: post.description,
+    path: `/${post.slug}`,
+  });
 }
 
-export default async function Post({ params: { slug } }: BlogProps) {
-  const data = await getContentBySlug<PostType>("posts", slug);
+export default async function PostPage({ params }: PostPageProps) {
+  const post = await getPost(params.slug);
+  if (!post) notFound();
+
   return (
     <>
-      <PostHeader {...data} />
-      <div className="border border-amber-200 bg-amber-50 text-amber-900 rounded-md p-4 mb-6">
+      <ContentHeader
+        title={post.title}
+        description={post.description}
+        meta={`${post.dateFormatted ?? ""} • ${post.readingTime}`}
+      />
+      <Notice className="mb-6">
         This post is available in Brazilian Portuguese (PT-BR).
-      </div>
-      <Page {...data} />
+      </Notice>
+      <Prose html={post.content} />
     </>
   );
 }

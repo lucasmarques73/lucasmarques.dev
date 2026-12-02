@@ -1,36 +1,19 @@
-import Page from "@/components/Page";
-import { Page as PageType, getContentBySlug } from "@/repository";
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Prose from "@/components/Prose";
+import { getPage, getPageSummary } from "@/content";
+import { buildMetadata } from "@/lib/metadata";
 
-export async function generateMetadata(): Promise<Metadata> {
+export function generateMetadata(): Metadata {
+  const page = getPageSummary("about");
+  if (!page) notFound();
 
-  const data = await getContentBySlug<PageType>('pages', 'about')
-
-  return {
-    title: data.title,
-    description: data.description,
-    openGraph: {
-      url: `https://lucasmarques.dev/about`,
-      title: `${data.title} | Lucas Marques`,
-      description: data.description,
-      images: [
-        {
-          url: `https://lucasmarques-dev.vercel.app/api/og?title=${encodeURIComponent(
-            data.title
-          )}`,
-          alt: `${data.title}`
-        }
-      ]
-
-    }
-  }
+  return buildMetadata({ ...page, path: "/about" });
 }
 
 export default async function About() {
-  const data = await getContentBySlug<PageType>('pages', 'about')
+  const page = await getPage("about");
+  if (!page) notFound();
 
-  return (
-    <Page  {...data} />
-  );
+  return <Prose html={page.content} />;
 }
-

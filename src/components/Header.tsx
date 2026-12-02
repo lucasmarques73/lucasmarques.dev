@@ -1,6 +1,30 @@
 "use client";
+
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
+import { siteConfig, type NavItem } from "@/config/site";
+
+type NavLinkProps = {
+  item: NavItem;
+  className: string;
+};
+
+function NavLink({ item, className }: NavLinkProps) {
+  if (item.download) {
+    return (
+      <a href={item.href} download className={className}>
+        {item.label}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={item.href} className={className}>
+      {item.label}
+    </Link>
+  );
+}
 
 export default function Header() {
   const [collapsed, setCollapsed] = useState(true);
@@ -10,18 +34,21 @@ export default function Header() {
   };
 
   return (
-    <nav className="bg-white border-b border-slate-400 mb-12">
+    <nav className="bg-surface border-b border-line mb-12">
       <div className="max-w-screen-xl flex flex-wrap items-center justify-evenly mx-auto p-8">
-        <a href="/" className="flex items-center space-x-3 rtl:space-x-reverse">
+        <Link
+          href="/"
+          className="flex items-center space-x-3 rtl:space-x-reverse"
+        >
           <Image src="/logo.png" alt="Logo" width={150} height={50} />
-        </a>
+        </Link>
         <button
           onClick={handleToggleSidebar}
           data-collapse-toggle="navbar-solid-bg"
           type="button"
-          className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm rounded-lg md:hidden hover:bg-gray-100 focus:outline-none dark:text-gray-400"
-          aria-controls="navbar-solid-bg"
-          aria-expanded="false"
+          className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm rounded-lg md:hidden hover:bg-hover focus:outline-none"
+          aria-controls="navbar-hamburger"
+          aria-expanded={!collapsed}
         >
           <span className="sr-only">Open main menu</span>
           <svg
@@ -40,31 +67,12 @@ export default function Header() {
           </svg>
         </button>
         <div className="w-full md:block md:w-auto hidden" id="navbar-solid-bg">
-          <ul className="flex flex-col font-medium mt-4 rounded-lg bg-gray-50 md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-transparent ">
-            <li>
-              <a href="/blog" className="block py-2 px-3 md:p-0">
-                Blog
-              </a>
-            </li>
-            <li>
-              <a href="/projects" className="block py-2 px-3 md:p-0">
-                Projects
-              </a>
-            </li>
-            <li>
-              <a href="/about" className="block py-2 px-3 md:p-0">
-                CV
-              </a>
-            </li>
-            <li>
-              <a
-                href="/assets/resume/lucas-marques.en.pdf"
-                download
-                className="block py-2 px-3 md:p-0"
-              >
-                Download CV
-              </a>
-            </li>
+          <ul className="flex flex-col font-medium mt-4 rounded-lg bg-surface-alt md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-transparent ">
+            {siteConfig.nav.map((item) => (
+              <li key={item.href}>
+                <NavLink item={item} className="block py-2 px-3 md:p-0" />
+              </li>
+            ))}
           </ul>
         </div>
         <div
@@ -72,30 +80,11 @@ export default function Header() {
           id="navbar-hamburger"
         >
           <ul className="flex flex-col font-medium mt-4 rounded-lg">
-            <li>
-              <a href="/blog" className="block py-2 px-3">
-                Blog
-              </a>
-            </li>
-            <li>
-              <a href="/projects" className="block py-2 px-3">
-                Projects
-              </a>
-            </li>
-            <li>
-              <a href="/about" className="block py-2 px-3">
-                CV
-              </a>
-            </li>
-            <li>
-              <a
-                href="/assets/resume/lucas-marques.en.pdf"
-                download
-                className="block py-2 px-3"
-              >
-                Download CV
-              </a>
-            </li>
+            {siteConfig.nav.map((item) => (
+              <li key={item.href}>
+                <NavLink item={item} className="block py-2 px-3" />
+              </li>
+            ))}
           </ul>
         </div>
       </div>

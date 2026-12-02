@@ -1,27 +1,17 @@
-import { getAllPosts, getAllProjects } from '@/repository'
-import { MetadataRoute } from 'next'
- 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const projects = await getAllProjects()
-    const posts = await getAllPosts()
+import type { MetadataRoute } from "next";
+import { siteConfig } from "@/config/site";
+import { getPostSummaries, getProjectSummaries } from "@/content";
 
-    const hostName = 'https://lucasmarques.dev'
+export default function sitemap(): MetadataRoute.Sitemap {
+  const pages = ["/blog", "/projects", "/about"];
+  const posts = getPostSummaries().map((post) => `/${post.slug}`);
+  const projects = getProjectSummaries().map(
+    (project) => `/projects/${project.slug}`
+  );
 
-    const projectsSitemap = projects.map(project => ({
-      url: `${hostName}/projects/${project.slug}`
-    }))
-
-    const postsSitemap = posts.map(post => ({
-      url: `${hostName}/${post.slug}`
-    }))
-
-    const pagesSitemap = ['blog', 'projects', 'about'].map(page => ({
-      url: `${hostName}/${page}`
-    }))
-
-    return [...pagesSitemap,...postsSitemap,...projectsSitemap].map(({url}) => ({
-      changeFrequency: 'daily',
-      priority: 0.7,
-      url
-    }))
+  return [...pages, ...posts, ...projects].map((path) => ({
+    url: `${siteConfig.url}${path}`,
+    changeFrequency: "daily",
+    priority: 0.7,
+  }));
 }
