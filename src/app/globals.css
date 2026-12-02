@@ -47,11 +47,11 @@
     --color-prose-captions: #4b5a6d;
     --color-prose-code: #0f1b2a;
 
-    /* tipografia (Geist carregada em layout.tsx) */
-    --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif,
+    /* tipografia (--font-geist-* vêm do pacote "geist", ligado em layout.tsx) */
+    --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif,
       "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
       "Noto Color Emoji";
-    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
       Consolas, "Liberation Mono", "Courier New", monospace;
   }
 

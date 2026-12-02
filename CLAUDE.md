@@ -29,7 +29,9 @@ Site pessoal de Lucas Marques: Next.js 14 (App Router) + Tailwind, conteúdo em 
 - Não há CMS. Edição é direta nos arquivos.
 - A home é TSX (dados em `src/config/profile.ts`). O about continua em Markdown.
 - Posts estão em pt-BR: páginas de post e lista marcam `lang="pt-BR"` e mostram o selo PT-BR.
-- Animações e o diagrama do hero têm CSS próprio no fim de `globals.css`. A fonte Geist vem do Google Fonts via `<link>` em `layout.tsx`.
+- Animações e o diagrama do hero têm CSS próprio no fim de `globals.css`.
+- Geist e Geist Mono são hospedadas no próprio site pelo pacote `geist`: `layout.tsx` só liga as variáveis `--font-geist-*`; a escolha da fonte fica em `--font-sans` e `--font-mono` (`globals.css`).
+- A imagem social (`src/app/api/og`) usa `public/fonts/Geist-SemiBold.ttf` e repete os tokens de cor em constantes, porque `ImageResponse` não lê variáveis CSS.
 
 ## Verificação
 
