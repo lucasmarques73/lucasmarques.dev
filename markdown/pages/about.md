@@ -15,22 +15,22 @@ description: Software Engineer with experience in several programming languages,
 
 ## About me
 
-Senior Software Engineer with 8+ years of experience building scalable cloud-native applications using Node.js, TypeScript, React and AWS.
+Senior Software Engineer with 8+ years of experience building cloud-native applications with Node.js, TypeScript, AWS and React.
 
-Experienced in designing distributed systems, event-driven architectures and high-volume communication platforms handling hundreds of thousands of daily transactions.
+Worked on an email platform that grew from about 400k to over 800k emails per day, and on a legacy modernization that cut a page's load time from about 5s to 200ms.
 
-Strong background in CI/CD, Infrastructure as Code, software quality and engineering best practices.
+Experienced in event-driven architectures, CI/CD, Infrastructure as Code and automated testing.
 
 ## Technical Skills
 
-**Languages:** TypeScript, JavaScript  
+**Programming Languages:** TypeScript, JavaScript  
 **Backend:** Node.js, NestJS, Fastify, Express  
-**Frontend:** React, Next.js, TanStack Query, Orval  
 **Cloud & Infrastructure:** AWS (Lambda, SQS, SNS, ECS, S3), Terraform, Docker  
 **Databases:** PostgreSQL, DynamoDB, MySQL, Redis  
+**Frontend:** React, Next.js, TanStack Query, Orval  
 **CI/CD:** GitHub Actions, GitLab CI, CircleCI  
 **Observability:** Datadog  
-**Testing:** Jest, Vitest, React Testing Library, Unit Testing, Integration Testing, TDD  
+**Testing:** Jest, Vitest, React Testing Library, TDD  
 **AI:** Claude Code, GitHub Copilot (including custom skills), Codex  
 **In side projects:** Hono, Tailwind CSS, Turso (SQLite), Drizzle, Firestore, Netlify  
 **Methodologies:** Scrum, Kanban
@@ -42,23 +42,23 @@ Strong background in CI/CD, Infrastructure as Code, software quality and enginee
 Brazil - Remote
 
 - Contribute to the modernization of a legacy platform with distributed teams across multiple countries.
-- Moved part of the platform, as a team, from a NoSQL to a relational database, bringing new features and making some searches much faster.
-- Created Copilot skills in a team hackathon for technical refinement, implementation, backend quality and pull requests.
+- Worked with the team to migrate part of the platform from a NoSQL to a relational database, with a new API and frontend, enabling new features and cutting the user list page's load time from about 5s to 200ms.
+- Created GitHub Copilot skills, now in use, during a team hackathon to support technical refinement, implementation, backend quality and pull requests.
 
 **Software Engineer → Senior Software Engineer**  
 [Gupy](https://www.gupy.io/) Aug 2020 - Aug 2025  
 São Paulo, Brazil
 
+- Rebuilt the email pipeline with the team, moving from workers in pods to AWS Lambda and scaling from about 400k to over 800k emails per day.
+- Helped reduce duplicate messages during reprocessing by using idempotency keys.
+- Built Datadog dashboards and alarms to monitor queues, DLQs and service health.
 - Joined as a mid-level engineer and was promoted to senior in Nov 2023.
-- Rebuilt the email process with the team, moving from workers in pods to AWS Lambda and growing from about 400k to over 800k emails per day.
-- Worked on the fix for messages duplicated on reprocessing, using idempotency keys.
-- Followed queues, DLQs and service health with Datadog dashboards and alarms.
 
 **Software Engineer**  
 [Lambda3](https://www.lambda3.com.br/) Jul 2019 - Aug 2020  
 São Paulo, Brazil
 
-- Developed a desktop application using Electron, React, Redux, and Node.js, enabling video recording and synchronization with cloud services.
+- Developed a desktop application with Electron, React, Redux and Node.js that recorded video locally and synced it to the cloud, even on unstable connections.
 - Contributed to backend services built with C# .NET, supporting application integrations and business workflows.
 
 **Software Engineer**  
@@ -79,3 +79,8 @@ São Paulo, Brazil
 
 - Specialization in Web Development, IFSULDEMINAS - 2023
 - B.S. in Information Systems, UEMG - 2013-2016
+
+## Languages
+
+- Portuguese (Native)
+- English (Professional)
