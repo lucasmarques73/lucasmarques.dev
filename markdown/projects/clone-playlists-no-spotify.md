@@ -16,6 +16,20 @@ Project built to study and practice [React](https://react.dev) and [NextJS](http
 
 ![](/assets/img/clone-spotify-playlists-full.png)
 
+## Why I built it
+
+I built it to study and practice React and Next.js with a real API: the app consumes the Spotify API to search and create playlists.
+
+## Key decision
+
+You select which tracks go into the new playlist instead of always copying all of them.
+
+That adds one step before cloning, but the result is a playlist you actually want to keep. <!-- TODO: revisar -->
+
+## What I learned
+
+Building on a third-party API taught me to design the interface around what that API allows, including signing in and creating content in the user's account. <!-- TODO: revisar -->
+
 ## Links
 
 - [Live project](https://clone-spotify-playlists.vercel.app)

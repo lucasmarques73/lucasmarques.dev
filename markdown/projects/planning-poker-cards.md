@@ -16,6 +16,22 @@ The tool is simple and intuitive, allowing remote or in-person teams to estimate
 
 ![](/assets/img/ppc.png)
 
+## Why I built it
+
+Teams need to estimate work collaboratively and simultaneously, whether they are remote or in the same room.
+
+I wanted a tool simple enough to open and use in the middle of a planning session. <!-- TODO: revisar -->
+
+## Key decision
+
+The cards follow the Fibonacci sequence commonly used in Scrum, and the app uses the Vite PWA Plugin to work as a Progressive Web App.
+
+I chose a PWA so people can keep the cards on their phone without going through an app store. <!-- TODO: revisar -->
+
+## What I learned
+
+A small, focused tool is easier to adopt than one with many options. <!-- TODO: revisar -->
+
 ## Links
 
 - [Live project](https://ppc.lucasmarques.dev)

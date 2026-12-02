@@ -16,6 +16,20 @@ The platform promotes continuous improvement and personal/professional developme
 
 ![](/assets/img/ask-a-feedback.png)
 
+## Why I built it
+
+Giving and receiving feedback can be intimidating. I built this to make it more accessible and to help teams create a feedback culture.
+
+## Key decision
+
+Feedback can be anonymous or identified, and it is requested and received in a structured way.
+
+I left that choice to the people involved because some feedback is only given when it is anonymous, while other feedback needs a name to be useful. <!-- TODO: revisar -->
+
+## What I learned
+
+Structure helps: it is easier to answer a clear question than a blank "any feedback for me?". <!-- TODO: revisar -->
+
 ## Links
 
 - [Live project](https://ask-a-feedback.lucasmarques.dev)
