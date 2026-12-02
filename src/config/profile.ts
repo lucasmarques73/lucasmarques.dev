@@ -7,7 +7,7 @@ export const profile = {
   eyebrow: "Senior Software Engineer · Brazil, remote",
   headline: "Backend systems that stay reliable at scale.",
   intro:
-    "I'm Lucas Marques. For 8+ years I have built cloud-native applications with Node.js, TypeScript and AWS, designing distributed and event-driven systems. My current focus is backend, software architecture and AI.",
+    "I'm Lucas Marques. For 8+ years I have built cloud-native applications with Node.js, TypeScript and AWS, designing distributed and event-driven systems. My current focus is backend and software architecture, and I'm exploring AI agents.",
   contactHeadline: "Let's talk about backend, architecture and AI.",
 };
 
@@ -63,16 +63,16 @@ export const experience: Job[] = [
     role: "Senior Software Engineer",
     company: "dsm-firmenich",
     summary:
-      "Modernizing a legacy platform. I design and maintain bounded contexts integrated through HTTP APIs, working with distributed teams across several countries.",
-    tech: "Bounded contexts · HTTP APIs · Scrum",
+      "Modernizing a legacy platform with distributed teams across several countries. We recently moved part of it from a NoSQL to a relational database, which brought new features and made some searches much faster. In a team hackathon, we created Copilot skills for technical refinement, implementation, backend quality and pull requests.",
+    tech: "TypeScript · NestJS · React · AWS",
   },
   {
-    period: "Jul 2020 – Aug 2025",
-    role: "Software Engineer",
+    period: "Aug 2020 – Aug 2025",
+    role: "Senior Software Engineer",
     company: "Gupy",
     summary:
-      "Developed and evolved a high-volume communication platform that processes over 800k emails per day, with event-driven solutions, CI/CD pipelines and automated tests.",
-    tech: "AWS Lambda · SQS · SNS · Node.js · TypeScript",
+      "Joined as a mid-level engineer and left as a senior. As usage grew, we rebuilt the email process, moving from workers in pods to AWS Lambda, and went from about 400k to over 800k emails a day. I worked on the fix for messages duplicated on reprocessing, using idempotency keys. We followed queues, DLQs and service health with Datadog dashboards and alarms.",
+    tech: "Node.js · TypeScript · AWS Lambda · SQS · SNS · Next.js · Datadog",
   },
   {
     period: "Jul 2019 – Aug 2020",
@@ -102,19 +102,33 @@ export const experience: Job[] = [
 
 export type StackGroup = { title: string; items: string };
 
+/** O que uso no trabalho. Seis grupos fecham a grade de três colunas. */
 export const stack: StackGroup[] = [
-  { title: "Backend", items: "Node.js, TypeScript, NestJS, Fastify, Express" },
+  {
+    title: "Backend and architecture",
+    items:
+      "TypeScript, Node.js, NestJS, Fastify, Express, event-driven systems, bounded contexts",
+  },
   {
     title: "Cloud and infrastructure",
     items: "AWS (Lambda, SQS, SNS, ECS, S3), Terraform, Docker",
   },
+  { title: "Data", items: "PostgreSQL, DynamoDB, MySQL, Redis" },
   {
-    title: "Data",
-    items: "PostgreSQL, MySQL, MariaDB, DynamoDB, Redis",
+    title: "AI",
+    items:
+      "Claude Code, GitHub Copilot (including custom skills), Codex. Currently studying Hermes Agent",
   },
   {
     title: "Quality and delivery",
-    items: "Jest, Vitest, TDD, GitHub Actions, Jenkins, GitLab CI",
+    items: "Jest, Vitest, TDD, GitHub Actions, GitLab CI, Datadog",
   },
-  { title: "Frontend", items: "React, TanStack Query, Redux, Electron" },
+  { title: "Frontend", items: "React, Next.js, TanStack Query, Orval" },
 ];
+
+/** Tecnologias que uso só nos projetos pessoais. */
+export const sideProjectStack: StackGroup = {
+  title: "In side projects",
+  items:
+    "Hono, Tailwind CSS, Turso (SQLite), Drizzle, Firestore, Netlify",
+};
