@@ -7,6 +7,8 @@ image: /assets/img/clone-spotify-playlists.png
 date: 2020-08-19
 ---
 
+**Note:** the Spotify sign-in is not working at the moment, so the live app can't clone playlists.
+
 ## About the Project
 
 A web application that allows you to clone public Spotify playlists to your personal account. You can select which tracks to include in the new playlist, making playlist creation more practical and personalized.
@@ -31,7 +33,7 @@ I learned Styled Components and got better at testing the front end with Jest.
 
 ## Links
 
-- [Live project](https://clone-spotify-playlists.vercel.app)
+- [Live project](https://clone-spotify-playlists.vercel.app) (sign-in not working at the moment)
 - [Source code on GitHub](https://github.com/lucasmarques73/clone-spotify-playlists)
 
 ## Main Technologies
