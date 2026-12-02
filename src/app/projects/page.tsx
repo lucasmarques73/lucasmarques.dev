@@ -1,38 +1,23 @@
+import type { Metadata } from "next";
 import ProjectPreview from "@/components/ProjectPreview";
-import { getAllProjects } from "@/repository";
-import { Metadata } from "next";
+import { getProjectSummaries } from "@/content";
+import { buildMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: 'Projetos | Lucas Marques',
-  description: 'Desenvolvedor de Software com conhecimento em diversas linguagens de programação, atualmente com foco no ecossistema Javascript utilizando React e NodeJS.',
-  openGraph: {
-    url: `https://lucasmarques.dev/`,
-    title: 'Projetos | Lucas Marques',
-    description: 'Desenvolvedor de Software com conhecimento em diversas linguagens de programação, atualmente com foco no ecossistema Javascript utilizando React e NodeJS.',
-    images: [
-      {
-        url: `https://lucasmarques-dev.vercel.app/api/og?title=${encodeURIComponent(
-          'Projetos | Lucas Marques'
-        )}`,
-        alt: 'Desenvolvedor de Software com conhecimento em diversas linguagens de programação, atualmente com foco no ecossistema Javascript utilizando React e NodeJS.'
-      }
-    ]
-  }
-}
+export const metadata: Metadata = buildMetadata({
+  title: "Projetos | Lucas Marques",
+  description:
+    "Desenvolvedor de Software com conhecimento em diversas linguagens de programação, atualmente com foco no ecossistema Javascript utilizando React e NodeJS.",
+  path: "/projects",
+});
 
-export default async function Blog() {
+export default function Projects() {
+  const projects = getProjectSummaries();
 
-  const projects = await getAllProjects()
   return (
     <>
-      {
-        projects.map((project, i) => (
-          <ProjectPreview
-            key={i}
-            {...project}
-          />
-        ))
-      }
+      {projects.map((project) => (
+        <ProjectPreview key={project.slug} {...project} />
+      ))}
     </>
   );
 }

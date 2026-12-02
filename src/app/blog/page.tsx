@@ -1,36 +1,26 @@
+import type { Metadata } from "next";
+import Notice from "@/components/Notice";
 import PostPreview from "@/components/PostPreview";
-import { getAllPosts } from "@/repository";
-import { Metadata } from "next";
+import { getPostSummaries } from "@/content";
+import { buildMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Blog | Lucas Marques",
   description:
     "Software Engineer with experience in several programming languages, currently focused on the JavaScript ecosystem using React and Node.js.",
-  openGraph: {
-    url: `https://lucasmarques.dev/`,
-    title: "Blog | Lucas Marques",
-    description:
-      "Software Engineer with experience in several programming languages, currently focused on the JavaScript ecosystem using React and Node.js.",
-    images: [
-      {
-        url: `https://lucasmarques-dev.vercel.app/api/og?title=${encodeURIComponent(
-          "Blog | Lucas Marques",
-        )}`,
-        alt: "Software Engineer with experience in several programming languages, currently focused on the JavaScript ecosystem using React and Node.js.",
-      },
-    ],
-  },
-};
+  path: "/blog",
+});
 
-export default async function Blog() {
-  const posts = await getAllPosts();
+export default function Blog() {
+  const posts = getPostSummaries();
+
   return (
     <>
-      <div className="border border-amber-200 bg-amber-50 text-amber-900 rounded-md p-4 m-2">
+      <Notice className="m-2">
         Blog posts are currently published in Brazilian Portuguese (PT-BR).
-      </div>
-      {posts.map((post, i) => (
-        <PostPreview key={i} {...post} />
+      </Notice>
+      {posts.map((post) => (
+        <PostPreview key={post.slug} {...post} />
       ))}
     </>
   );

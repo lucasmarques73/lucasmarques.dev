@@ -1,3 +1,54 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+ * Tokens de design. É AQUI que se muda cor e fonte do site inteiro.
+ * Componentes usam as classes do Tailwind mapeadas para estas variáveis
+ * (bg-surface, text-muted, border-line...), nunca cores literais.
+ * Os valores atuais reproduzem o visual anterior.
+ */
+@layer base {
+  :root {
+    /* superfícies e texto */
+    --color-bg: #ffffff;
+    --color-surface: #ffffff;
+    --color-surface-alt: #f9fafb;
+    --color-hover: #f3f4f6;
+    --color-fg: #000000;
+    --color-muted: #94a3b8;
+    --color-subtle: #334155;
+
+    /* bordas */
+    --color-line: #94a3b8;
+    --color-line-soft: #e5e7eb;
+
+    /* aviso (banner de idioma) */
+    --color-notice-bg: #fffbeb;
+    --color-notice-border: #fde68a;
+    --color-notice-fg: #78350f;
+
+    /* texto de conteúdo em Markdown (classe .prose) */
+    --color-prose-body: #374151;
+    --color-prose-headings: #111827;
+    --color-prose-links: #111827;
+    --color-prose-bold: #111827;
+    --color-prose-counters: #6b7280;
+    --color-prose-bullets: #d1d5db;
+    --color-prose-hr: #e5e7eb;
+    --color-prose-quote-borders: #e5e7eb;
+    --color-prose-captions: #6b7280;
+    --color-prose-code: #111827;
+
+    /* tipografia */
+    --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+      "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+      "Liberation Mono", "Courier New", monospace;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+  }
+}

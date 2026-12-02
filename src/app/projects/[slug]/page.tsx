@@ -1,55 +1,43 @@
-import Page from "@/components/Page";
-import ProjectHeader from "@/components/ProjectHeader";
-import { Project, getAllProjects, getContentBySlug } from "@/repository";
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import ContentHeader from "@/components/ContentHeader";
+import Prose from "@/components/Prose";
+import {
+  getProject,
+  getProjectSummaries,
+  getProjectSummary,
+} from "@/content";
+import { buildMetadata } from "@/lib/metadata";
 
-type BlogProps = {
-    params: {
-        slug: string
-    }
+type ProjectPageProps = {
+  params: { slug: string };
+};
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getProjectSummaries().map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata(
-    { params: { slug } }: BlogProps
-): Promise<Metadata> {
+export function generateMetadata({ params }: ProjectPageProps): Metadata {
+  const project = getProjectSummary(params.slug);
+  if (!project) notFound();
 
-    const data = await getContentBySlug<Project>("projects", slug)
-
-    return {
-        title: data.title,
-        description: data.description,
-        openGraph: {
-            url: `https://lucasmarques.dev/projects/${slug}`,
-            title: `${data.title} | Lucas Marques`,
-            description: data.description,
-            images: [
-                {
-                    url: `https://lucasmarques-dev.vercel.app/api/og?title=${encodeURIComponent(
-                        data.title
-                    )}`,
-                    alt: `${data.title}`
-                }
-            ]
-
-        }
-    }
+  return buildMetadata({
+    title: project.title,
+    description: project.description,
+    path: `/projects/${project.slug}`,
+  });
 }
 
-export async function generateStaticParams() {
-    const projects = await getAllProjects()
+export default async function ProjectPage({ params }: ProjectPageProps) {
+  const project = await getProject(params.slug);
+  if (!project) notFound();
 
-    return projects.map((post) => ({
-        slug: post.slug,
-    }))
+  return (
+    <>
+      <ContentHeader title={project.title} description={project.description} />
+      <Prose html={project.content} />
+    </>
+  );
 }
-
-export default async function Post({ params: { slug } }: BlogProps) {
-    const data = await getContentBySlug<Project>("projects", slug)
-    return (
-        <>
-            <ProjectHeader {...data} />
-            <Page  {...data} />
-        </>
-    );
-}
-
