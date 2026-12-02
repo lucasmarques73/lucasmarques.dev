@@ -2,7 +2,7 @@
 type: page
 category: projects
 title: Planning Poker Cards
-description: Online Planning Poker tool that helps agile teams estimate task effort.
+description: Planning Poker cards on your phone, to show your estimate on camera.
 image: /assets/img/ppc.png
 featured: true
 date: 2024-06-01
@@ -10,27 +10,17 @@ date: 2024-06-01
 
 ## About the Project
 
-A web application designed to support Planning Poker sessions for teams using agile methodologies. It allows team members to estimate work collaboratively and simultaneously.
-
-The tool is simple and intuitive, allowing remote or in-person teams to estimate efficiently using virtual cards that follow the Fibonacci sequence commonly used in Scrum.
+A small web app with Planning Poker cards. You pick a card from the Fibonacci sequence (1, 2, 3, 5, 8) and show it to the team.
 
 ![](/assets/img/ppc.png)
 
 ## Why I built it
 
-Teams need to estimate work collaboratively and simultaneously, whether they are remote or in the same room.
-
-I wanted a tool simple enough to open and use in the middle of a planning session. <!-- TODO: revisar -->
+My team does Planning Poker in online meetings, and we were voting by holding up fingers. I wanted something nicer to look at. I also built this one with AI coding tools.
 
 ## Key decision
 
-The cards follow the Fibonacci sequence commonly used in Scrum, and the app uses the Vite PWA Plugin to work as a Progressive Web App.
-
-I chose a PWA so people can keep the cards on their phone without going through an app store. <!-- TODO: revisar -->
-
-## What I learned
-
-A small, focused tool is easier to adopt than one with many options. <!-- TODO: revisar -->
+I made it a PWA because I show my phone to the camera. With the app installed, the card is always ready to show.
 
 ## Links
 

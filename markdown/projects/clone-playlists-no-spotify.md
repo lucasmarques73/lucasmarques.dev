@@ -18,17 +18,17 @@ Project built to study and practice [React](https://react.dev) and [NextJS](http
 
 ## Why I built it
 
-I built it to study and practice React and Next.js with a real API: the app consumes the Spotify API to search and create playlists.
+I sometimes find a good playlist but want to leave some songs out and add a few of my own. I can't edit other people's playlists, so I copied them to my account and made the changes I wanted there.
+
+It was also a way to study and practice React and Next.js with a real API.
 
 ## Key decision
 
-You select which tracks go into the new playlist instead of always copying all of them.
-
-That adds one step before cloning, but the result is a playlist you actually want to keep. <!-- TODO: revisar -->
+Next.js with Vercel let me have the front end and the back end together. The app uses API Routes to connect to Spotify from the back end, and they run as functions on Vercel.
 
 ## What I learned
 
-Building on a third-party API taught me to design the interface around what that API allows, including signing in and creating content in the user's account. <!-- TODO: revisar -->
+I learned Styled Components and got better at testing the front end with Jest.
 
 ## Links
 
