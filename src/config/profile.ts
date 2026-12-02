@@ -68,10 +68,10 @@ export const experience: Job[] = [
   },
   {
     period: "Aug 2020 – Aug 2025",
-    role: "Senior Software Engineer",
+    role: "Software Engineer → Senior Software Engineer",
     company: "Gupy",
     summary:
-      "Joined as a mid-level engineer and left as a senior. As usage grew, we rebuilt the email process, moving from workers in pods to AWS Lambda, and went from about 400k to over 800k emails a day. I worked on the fix for messages duplicated on reprocessing, using idempotency keys. We followed queues, DLQs and service health with Datadog dashboards and alarms.",
+      "Joined as a mid-level engineer and was promoted to senior in Nov 2023. As usage grew, we rebuilt the email process, moving from workers in pods to AWS Lambda, and went from about 400k to over 800k emails a day. I worked on the fix for messages duplicated on reprocessing, using idempotency keys. We followed queues, DLQs and service health with Datadog dashboards and alarms.",
     tech: "Node.js · TypeScript · AWS Lambda · SQS · SNS · Next.js · Datadog",
   },
   {

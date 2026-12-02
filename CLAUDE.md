@@ -28,7 +28,7 @@ Site pessoal de Lucas Marques: Next.js 14 (App Router) + Tailwind, conteúdo em 
 
 - Novo post: arquivo `markdown/posts/<slug>.md`. O slug vira a URL (`/<slug>`) e só aceita letras, números e hífen.
 - Não há CMS. Edição é direta nos arquivos.
-- A home é TSX (dados em `src/config/profile.ts`). O about continua em Markdown.
+- A home é TSX (dados em `src/config/profile.ts`). O about continua em Markdown: o corpo de `markdown/pages/about.md` é cópia do `readme.md` do repo `resume`, que abre um PR automático aqui com o texto e o PDF. Edite lá; aqui, só o frontmatter.
 - Nos projetos, `<!-- TODO: revisar -->` marca texto de rascunho ainda não confirmado pelo autor. O comentário não aparece na página, mas vai no HTML.
 - Posts estão em pt-BR: páginas de post e lista marcam `lang="pt-BR"` e mostram o selo PT-BR.
 - Animações e o diagrama do hero têm CSS próprio no fim de `globals.css`.
