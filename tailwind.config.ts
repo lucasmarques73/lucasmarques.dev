@@ -22,6 +22,15 @@ const config: Config = {
         fg: "var(--color-fg)",
         muted: "var(--color-muted)",
         subtle: "var(--color-subtle)",
+        inverse: {
+          DEFAULT: "var(--color-inverse)",
+          muted: "var(--color-inverse-muted)",
+        },
+        accent: {
+          DEFAULT: "var(--color-accent)",
+          hover: "var(--color-accent-hover)",
+          soft: "var(--color-accent-soft)",
+        },
         line: {
           DEFAULT: "var(--color-line)",
           soft: "var(--color-line-soft)",

@@ -5,50 +5,300 @@
 /*
  * Tokens de design. É AQUI que se muda cor e fonte do site inteiro.
  * Componentes usam as classes do Tailwind mapeadas para estas variáveis
- * (bg-surface, text-muted, border-line...), nunca cores literais.
- * Os valores atuais reproduzem o visual anterior.
+ * (bg-surface, text-muted, border-line, text-accent...), nunca cores literais.
  */
 @layer base {
   :root {
     /* superfícies e texto */
-    --color-bg: #ffffff;
+    --color-bg: #f6f8fa;
     --color-surface: #ffffff;
-    --color-surface-alt: #f9fafb;
-    --color-hover: #f3f4f6;
-    --color-fg: #000000;
-    --color-muted: #94a3b8;
-    --color-subtle: #334155;
+    --color-surface-alt: #eef2f6;
+    --color-hover: #e9eef3;
+    --color-fg: #0f1b2a;
+    --color-muted: #4b5a6d;
+    --color-subtle: #27384b;
+    --color-inverse: #ffffff;
+    --color-inverse-muted: #b7c3d2;
 
-    /* bordas */
-    --color-line: #94a3b8;
-    --color-line-soft: #e5e7eb;
+    /* bordas e grade decorativa */
+    --color-line: #b8c4d1;
+    --color-line-soft: #d5dee8;
+    --color-grid: #e4eaf0;
+
+    /* cor de destaque (única) */
+    --color-accent: #1d5668;
+    --color-accent-hover: #17434f;
+    --color-accent-soft: #d4e4ea;
 
     /* aviso (banner de idioma) */
-    --color-notice-bg: #fffbeb;
-    --color-notice-border: #fde68a;
-    --color-notice-fg: #78350f;
+    --color-notice-bg: #ffffff;
+    --color-notice-border: #b8c4d1;
+    --color-notice-fg: #4b5a6d;
 
     /* texto de conteúdo em Markdown (classe .prose) */
-    --color-prose-body: #374151;
-    --color-prose-headings: #111827;
-    --color-prose-links: #111827;
-    --color-prose-bold: #111827;
-    --color-prose-counters: #6b7280;
-    --color-prose-bullets: #d1d5db;
-    --color-prose-hr: #e5e7eb;
-    --color-prose-quote-borders: #e5e7eb;
-    --color-prose-captions: #6b7280;
-    --color-prose-code: #111827;
+    --color-prose-body: #27384b;
+    --color-prose-headings: #0f1b2a;
+    --color-prose-links: #1d5668;
+    --color-prose-bold: #0f1b2a;
+    --color-prose-counters: #4b5a6d;
+    --color-prose-bullets: #b8c4d1;
+    --color-prose-hr: #d5dee8;
+    --color-prose-quote-borders: #1d5668;
+    --color-prose-captions: #4b5a6d;
+    --color-prose-code: #0f1b2a;
 
-    /* tipografia */
-    --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
-      "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-      "Liberation Mono", "Courier New", monospace;
+    /* tipografia (Geist carregada em layout.tsx) */
+    --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif,
+      "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+      "Noto Color Emoji";
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+      Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
     background-color: var(--color-bg);
     color: var(--color-fg);
+    font-family: var(--font-sans);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Componentes com CSS próprio (animações e consultas de contêiner). */
+/* Grade do hero: some aos poucos para baixo. */
+.hero-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: linear-gradient(#000 0, transparent 85%);
+  mask-image: linear-gradient(#000 0, transparent 85%);
+}
+
+/* Zoom só na imagem dos cartões de projeto. */
+.shot img {
+  transition: transform 0.5s;
+}
+.card:hover .shot img {
+  transform: scale(1.04);
+}
+
+/* Linha da timeline que se preenche com o scroll (onde o navegador suporta). */
+.seg {
+  position: relative;
+}
+.seg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+@keyframes seg-grow {
+  to {
+    transform: scaleY(1);
+  }
+}
+@supports (animation-timeline: view()) {
+  .seg::after {
+    animation: seg-grow linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 70%;
+  }
+}
+
+/* Diagrama de eventos do hero. */
+.diag {
+  container-type: inline-size;
+}
+.dgrid {
+  display: grid;
+  grid-template-columns: 1fr 36px 1fr 36px 1fr 36px 1fr;
+  align-items: center;
+}
+.dnode {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 64px;
+  padding: 8px;
+  text-align: center;
+  background: var(--color-bg);
+  border: 1px solid var(--color-fg);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.3;
+  outline: none;
+  cursor: default;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.dnode-hi {
+  background: var(--color-accent);
+  color: var(--color-inverse);
+  border-color: var(--color-accent);
+}
+.dnode:hover,
+.dnode:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+  z-index: 2;
+}
+.dnode::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  width: 180px;
+  padding: 8px 10px;
+  background: var(--color-fg);
+  color: var(--color-inverse);
+  border-radius: 3px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.4;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 0.15s, transform 0.15s;
+}
+.dnode-r::after {
+  left: auto;
+  right: 0;
+}
+.dnode:hover::after,
+.dnode:focus::after {
+  opacity: 1;
+  transform: none;
+}
+.darrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.darrow i {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-accent) 0 5px,
+    transparent 5px 10px
+  );
+  background-size: 10px 2px;
+  animation: dash 1s linear infinite;
+}
+.darrow i::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -4px;
+  border-left: 7px solid var(--color-accent);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+.darrow-v,
+.dgrid > .dnode:last-child {
+  grid-column: 7;
+}
+.darrow-v {
+  height: 36px;
+}
+.darrow-v i {
+  width: 2px;
+  height: 100%;
+  background: repeating-linear-gradient(
+    180deg,
+    var(--color-accent) 0 5px,
+    transparent 5px 10px
+  );
+  background-size: 2px 10px;
+  animation-name: dashv;
+}
+.darrow-v i::after {
+  right: auto;
+  top: auto;
+  left: -4px;
+  bottom: -1px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 7px solid var(--color-accent);
+  border-bottom: 0;
+}
+@keyframes dash {
+  to {
+    background-position: 10px 0;
+  }
+}
+@keyframes dashv {
+  to {
+    background-position: 0 10px;
+  }
+}
+/* Em contêineres estreitos o fluxo vira uma coluna vertical. */
+@container (max-width: 460px) {
+  .dgrid {
+    grid-template-columns: 1fr;
+  }
+  .dgrid > *,
+  .darrow-v,
+  .dgrid > .dnode:last-child {
+    grid-column: 1;
+  }
+  .darrow {
+    height: 36px;
+  }
+  .darrow i {
+    width: 2px;
+    height: 100%;
+    background: repeating-linear-gradient(
+      180deg,
+      var(--color-accent) 0 5px,
+      transparent 5px 10px
+    );
+    background-size: 2px 10px;
+    animation-name: dashv;
+  }
+  .darrow i::after {
+    right: auto;
+    top: auto;
+    left: -4px;
+    bottom: -1px;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 7px solid var(--color-accent);
+    border-bottom: 0;
+  }
+  .dnode::after,
+  .dnode-r::after {
+    left: 50%;
+    right: auto;
+    margin-left: -90px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .darrow i {
+    animation: none;
+  }
+  .seg::after {
+    animation: none !important;
+    transform: none;
   }
 }

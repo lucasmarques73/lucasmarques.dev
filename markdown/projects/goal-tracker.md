@@ -4,6 +4,7 @@ title: Goal Tracker
 description: Application for tracking and managing personal and professional goals.
 image: /assets/img/goal-tracker.png
 category: projects
+featured: true
 date: 2024-09-01
 ---
 

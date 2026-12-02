@@ -4,6 +4,7 @@ category: projects
 title: Planning Poker Cards
 description: Online Planning Poker tool that helps agile teams estimate task effort.
 image: /assets/img/ppc.png
+featured: true
 date: 2024-06-01
 ---
 

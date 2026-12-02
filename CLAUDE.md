@@ -4,29 +4,32 @@ Site pessoal de Lucas Marques: Next.js 14 (App Router) + Tailwind, conteúdo em 
 
 ## Mapa do código
 
-- `markdown/` — conteúdo. `posts/`, `projects/` e `pages/` (home, about, 404). Frontmatter: `title`, `description`, `date`, `image`, `category`, `tags`.
+- `markdown/` — conteúdo. `posts/`, `projects/` e `pages/` (about, 404). Frontmatter: `title`, `description`, `date`, `image`, `category`, `tags`. Projetos com `featured: true` (têm screenshot) aparecem na home.
 - `src/content/` — camada de conteúdo. Único lugar que lê `markdown/`.
   - `getXSummary(ies)` só lê frontmatter (listas, metadados, sitemap).
   - `getX` também converte Markdown em HTML (só nas páginas de item).
   - Item inexistente devolve `null`; a página chama `notFound()`.
   - `markdown.ts` é o pipeline remark/rehype. Para mudar o HTML gerado, adicione ou ajuste um plugin rehype ali.
   - `rehype-highlight.ts` realça código no build (highlight.js). Não há JavaScript de realce no navegador.
-- `src/config/site.ts` — nome, URL, navegação e redes. Componentes leem daqui.
+- `src/config/site.ts` — nome, URL, e-mail, navegação e redes. Componentes leem daqui.
+- `src/config/profile.ts` — textos da home: título, números, diagrama, experiência e stack.
 - `src/lib/metadata.ts` — `buildMetadata()`. Toda página usa; não monte `openGraph` à mão.
-- `src/components/` — `Container` (largura da coluna), `Prose` (renderiza o HTML do Markdown), `CardLink`, `Notice`, `ContentHeader`, `Header`, `Footer`.
+- `src/components/` — primitivas: `Container` (largura), `Eyebrow`, `SectionHeading`, `ButtonLink`, `BackLink`, `LangBadge`, `Notice`, `Prose` (HTML do Markdown), `ContentHeader`. Home: `Hero`, `EventDiagram`, `ExperienceSection`, `ProjectsSection`/`ProjectCard`, `StackSection`, `ContactSection`. Blog: `PostList`. `Header` e `Footer` ficam no layout.
 
 ## Regras de layout
 
 - Cores e fontes são tokens em `src/app/globals.css` (`--color-*`, `--font-*`), mapeados em `tailwind.config.ts`. Use `bg-surface`, `text-muted`, `border-line`, `font-sans` etc. Não use cores literais do Tailwind (`bg-gray-100`, `text-slate-400`) nem hex em componentes.
 - A cor do texto vindo de Markdown (classe `prose`) usa os tokens `--color-prose-*`.
-- Largura da coluna principal: só em `Container`. Navegação e redes: só em `siteConfig`.
+- Largura da coluna: só em `Container` (`size="wide"` ou `"reading"`). Navegação e redes: só em `siteConfig`.
 - Ao criar um componente que repete um padrão visual, extraia uma primitiva em `src/components/` em vez de copiar classes.
 
 ## Conteúdo
 
 - Novo post: arquivo `markdown/posts/<slug>.md`. O slug vira a URL (`/<slug>`) e só aceita letras, números e hífen.
 - Não há CMS. Edição é direta nos arquivos.
-- A home e o about ainda são Markdown. Mudanças de layout maiores devem movê-los para TSX.
+- A home é TSX (dados em `src/config/profile.ts`). O about continua em Markdown.
+- Posts estão em pt-BR: páginas de post e lista marcam `lang="pt-BR"` e mostram o selo PT-BR.
+- Animações e o diagrama do hero têm CSS próprio no fim de `globals.css`. A fonte Geist vem do Google Fonts via `<link>` em `layout.tsx`.
 
 ## Verificação
 

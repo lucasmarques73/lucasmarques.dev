@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Container from "@/components/Container";
 import Prose from "@/components/Prose";
 import { getPage, getPageSummary } from "@/content";
 import { buildMetadata } from "@/lib/metadata";
@@ -16,5 +17,9 @@ export function generateMetadata(): Metadata {
 export default async function NotFound() {
   const page = await getPage("404");
 
-  return <Prose html={page?.content ?? ""} />;
+  return (
+    <Container as="article" className="pt-10 sm:pt-12">
+      <Prose html={page?.content ?? ""} />
+    </Container>
+  );
 }

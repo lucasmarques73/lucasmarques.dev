@@ -5,11 +5,16 @@
  */
 type ProseProps = {
   html: string;
+  /** Idioma do conteúdo, quando diferente do site (ex.: "pt-BR" nos posts). */
+  lang?: string;
 };
 
-export default function Prose({ html }: ProseProps) {
+export default function Prose({ html, lang }: ProseProps) {
   return (
-    <article className="prose max-w-none [&_img]:my-0">
+    <article
+      lang={lang}
+      className="prose max-w-none text-[18px] [&_img]:my-0"
+    >
       <div dangerouslySetInnerHTML={{ __html: html }} />
     </article>
   );

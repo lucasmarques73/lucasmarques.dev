@@ -1,93 +1,106 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { siteConfig, type NavItem } from "@/config/site";
+import Container from "./Container";
 
-type NavLinkProps = {
+function NavLink({
+  item,
+  active,
+  onClick,
+}: {
   item: NavItem;
-  className: string;
-};
-
-function NavLink({ item, className }: NavLinkProps) {
+  active: boolean;
+  onClick: () => void;
+}) {
   if (item.download) {
     return (
-      <a href={item.href} download className={className}>
+      <a
+        href={item.href}
+        download
+        className="rounded border border-fg bg-surface px-4 py-2 font-medium transition-colors hover:border-accent hover:text-accent"
+      >
         {item.label}
       </a>
     );
   }
 
   return (
-    <Link href={item.href} className={className}>
+    <Link
+      href={item.href}
+      onClick={onClick}
+      className={`transition-colors hover:text-accent ${
+        active ? "border-b-2 border-accent font-semibold text-accent" : ""
+      }`}
+    >
       {item.label}
     </Link>
   );
 }
 
 export default function Header() {
-  const [collapsed, setCollapsed] = useState(true);
-
-  const handleToggleSidebar = () => {
-    setCollapsed(!collapsed);
-  };
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
-    <nav className="bg-surface border-b border-line mb-12">
-      <div className="max-w-screen-xl flex flex-wrap items-center justify-evenly mx-auto p-8">
-        <Link
-          href="/"
-          className="flex items-center space-x-3 rtl:space-x-reverse"
-        >
-          <Image src="/logo.png" alt="Logo" width={150} height={50} />
-        </Link>
-        <button
-          onClick={handleToggleSidebar}
-          data-collapse-toggle="navbar-solid-bg"
-          type="button"
-          className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm rounded-lg md:hidden hover:bg-hover focus:outline-none"
-          aria-controls="navbar-hamburger"
-          aria-expanded={!collapsed}
-        >
-          <span className="sr-only">Open main menu</span>
-          <svg
-            className="w-5 h-5"
-            aria-hidden="true"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 17 14"
+    <header>
+      <Container size="wide">
+        <nav className="flex flex-wrap items-center justify-between gap-4 py-4 sm:min-h-[72px] sm:py-0">
+          <Link
+            href="/"
+            className="flex items-center gap-3"
+            onClick={() => setOpen(false)}
           >
-            <path
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M1 1h15M1 7h15M1 13h15"
-            />
-          </svg>
-        </button>
-        <div className="w-full md:block md:w-auto hidden" id="navbar-solid-bg">
-          <ul className="flex flex-col font-medium mt-4 rounded-lg bg-surface-alt md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-transparent ">
+            <span className="grid h-9 w-9 place-items-center rounded-[3px] bg-fg font-mono text-sm font-medium text-inverse">
+              LM
+            </span>
+            <span className="font-mono text-sm">lucasmarques.dev</span>
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg hover:bg-hover md:hidden"
+            aria-controls="main-nav"
+            aria-expanded={open}
+          >
+            <span className="sr-only">Open main menu</span>
+            <svg
+              className="h-5 w-5"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 17 14"
+            >
+              <path
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M1 1h15M1 7h15M1 13h15"
+              />
+            </svg>
+          </button>
+
+          <ul
+            id="main-nav"
+            className={`${
+              open ? "flex" : "hidden"
+            } w-full flex-col items-start gap-4 text-[15px] md:flex md:w-auto md:flex-row md:items-center md:gap-6`}
+          >
             {siteConfig.nav.map((item) => (
               <li key={item.href}>
-                <NavLink item={item} className="block py-2 px-3 md:p-0" />
+                <NavLink
+                  item={item}
+                  active={item.href === "/blog" && pathname === "/blog"}
+                  onClick={() => setOpen(false)}
+                />
               </li>
             ))}
           </ul>
-        </div>
-        <div
-          className={`${collapsed ? "hidden" : ""} w-full`}
-          id="navbar-hamburger"
-        >
-          <ul className="flex flex-col font-medium mt-4 rounded-lg">
-            {siteConfig.nav.map((item) => (
-              <li key={item.href}>
-                <NavLink item={item} className="block py-2 px-3" />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </nav>
+        </nav>
+      </Container>
+    </header>
   );
 }
