@@ -22,7 +22,7 @@ export default function Hero() {
             <p className="mt-6 max-w-[560px] text-[17px] leading-relaxed text-muted sm:text-[19px]">
               {profile.intro}
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="mt-9 flex flex-wrap gap-2 sm:gap-3">
               <ButtonLink
                 variant="primary"
                 href="/assets/resume/lucas-marques.en.pdf"
