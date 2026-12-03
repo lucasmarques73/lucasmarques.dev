@@ -15,7 +15,11 @@ export default function Hero() {
       <Container size="wide" className="relative z-10">
         <div className="flex flex-wrap items-center gap-12 pb-14 pt-10 sm:pt-[72px]">
           <div className="min-w-0 flex-[1_1_440px]">
-            <Eyebrow className="mb-6">{profile.eyebrow}</Eyebrow>
+            <Eyebrow className="mb-6">
+              {/* A quebra de linha acontece antes de "Brazil", nunca no meio. */}
+              {profile.role}&nbsp;·{" "}
+              <span className="whitespace-nowrap">{profile.location}</span>
+            </Eyebrow>
             <h1 className="text-[38px] font-semibold leading-[1.04] tracking-[-0.035em] [text-wrap:balance] sm:text-6xl">
               {profile.headline}
             </h1>
