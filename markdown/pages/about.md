@@ -2,7 +2,7 @@
 type: page
 category: about
 title: About | Lucas Marques
-description: Software Engineer with experience in several programming languages, currently focused on the JavaScript ecosystem using React and Node.js.
+description: Senior Software Engineer focused on backend, software architecture and AI. 8+ years building scalable cloud-native applications with Node.js, TypeScript and AWS.
 ---
 
 # Lucas Cesar Marques
