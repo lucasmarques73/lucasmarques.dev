@@ -24,7 +24,7 @@ export default function ButtonLink({
   external = false,
   download = false,
 }: ButtonLinkProps) {
-  const className = `inline-block rounded px-6 py-3.5 font-medium transition-colors ${variants[variant]}`;
+  const className = `inline-block rounded px-3 py-3 text-sm font-medium transition-colors sm:px-6 sm:py-3.5 sm:text-base ${variants[variant]}`;
 
   if (external) {
     return (
