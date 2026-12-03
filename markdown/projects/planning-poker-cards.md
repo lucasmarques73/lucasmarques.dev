@@ -4,7 +4,6 @@ category: projects
 title: Planning Poker Cards
 description: Planning Poker cards on your phone, to show your estimate on camera.
 image: /assets/img/ppc.png
-featured: true
 date: 2024-06-01
 ---
 
