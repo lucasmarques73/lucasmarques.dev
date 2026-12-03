@@ -4,7 +4,7 @@ Site pessoal de Lucas Marques: Next.js 14 (App Router) + Tailwind, conteúdo em 
 
 ## Mapa do código
 
-- `markdown/` — conteúdo. `posts/`, `projects/` e `pages/` (about, 404). Frontmatter: `title`, `description`, `date`, `image`, `category`, `tags`. Todo projeto tem screenshot em `image` (proporção 3:2); só os com `featured: true` aparecem na home.
+- `markdown/` — conteúdo. `posts/`, `projects/` e `pages/` (about, 404). Frontmatter: `title`, `description`, `date`, `image`, `category`, `tags`. Todo projeto tem screenshot ou diagrama em `image` (proporção 3:2); só os com `featured: true` aparecem na home.
 - `src/content/` — camada de conteúdo. Único lugar que lê `markdown/`.
   - `getXSummary(ies)` só lê frontmatter (listas, metadados, sitemap).
   - `getX` também converte Markdown em HTML (só nas páginas de item).

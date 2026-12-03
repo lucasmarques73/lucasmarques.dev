@@ -20,7 +20,7 @@ export default function ProjectCard({
       <div className="shot relative aspect-[3/2] overflow-hidden rounded-md border border-line-soft bg-surface-alt transition-shadow group-hover:shadow-lg">
         <Image
           src={project.image}
-          alt={`${project.title} screenshot`}
+          alt={`${project.title} preview`}
           fill
           priority={priority}
           sizes="(min-width: 1024px) 560px, 100vw"

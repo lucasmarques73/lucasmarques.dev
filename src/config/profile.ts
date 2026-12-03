@@ -118,7 +118,7 @@ export const stack: StackGroup[] = [
   {
     title: "AI",
     items:
-      "Claude Code, GitHub Copilot (including custom skills), Codex. Currently studying Hermes Agent",
+      "Claude Code, GitHub Copilot (including custom skills), Codex. Building with Hermes Agent",
   },
   {
     title: "Quality and delivery",
