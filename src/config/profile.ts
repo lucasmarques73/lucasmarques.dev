@@ -24,8 +24,8 @@ export const stats: Stat[] = [
     label: "emails a day on the platform I developed and evolved at Gupy.",
   },
   {
-    value: "Event-driven",
-    label: "Lambda, SQS and SNS to improve scalability and reliability.",
+    value: "5s → 200ms",
+    label: "user list page load time after a database migration at dsm-firmenich.",
   },
 ];
 
@@ -64,7 +64,7 @@ export const experience: Job[] = [
     role: "Senior Software Engineer",
     company: "dsm-firmenich",
     summary:
-      "Modernizing a legacy platform with distributed teams across several countries. We recently moved part of it from a NoSQL to a relational database, which brought new features and made some searches much faster. In a team hackathon, we created Copilot skills for technical refinement, implementation, backend quality and pull requests.",
+      "Modernizing a legacy platform with distributed teams across several countries. With the team, I migrated part of it from a NoSQL to a relational database, with a new API and frontend, which brought new features and cut the user list page's load time from about 5s to 200ms. In a team hackathon, we created GitHub Copilot skills, now in use, for technical refinement, implementation, backend quality and pull requests.",
     tech: "TypeScript · NestJS · React · AWS",
   },
   {
@@ -72,15 +72,15 @@ export const experience: Job[] = [
     role: "Software Engineer → Senior Software Engineer",
     company: "Gupy",
     summary:
-      "Joined as a mid-level engineer and was promoted to senior in Nov 2023. As usage grew, we rebuilt the email process, moving from workers in pods to AWS Lambda, and went from about 400k to over 800k emails a day. I worked on the fix for messages duplicated on reprocessing, using idempotency keys. We followed queues, DLQs and service health with Datadog dashboards and alarms.",
-    tech: "Node.js · TypeScript · AWS Lambda · SQS · SNS · Next.js · Datadog",
+      "Joined as a mid-level engineer and was promoted to senior in Nov 2023. As usage grew, we rebuilt the email pipeline, moving from workers in pods to AWS Lambda, and went from about 400k to over 800k emails a day. As a senior, I helped build a unified login with Keycloak across Gupy and two acquired companies, migrating all customer accounts and supporting SAML SSO for dozens of enterprise customers. I also helped reduce duplicate messages on reprocessing with idempotency keys, and we monitored queues, DLQs and service health with Datadog dashboards and alarms.",
+    tech: "Node.js · TypeScript · AWS Lambda · SQS · SNS · Keycloak · SAML · Next.js · Datadog",
   },
   {
     period: "Jul 2019 – Aug 2020",
     role: "Software Engineer",
     company: "Lambda3",
     summary:
-      "A desktop application that records video and syncs it with cloud services, plus backend integrations for client workflows.",
+      "A desktop application that recorded video locally and synced it to the cloud, even on unstable connections, plus backend integrations for client workflows.",
     tech: "Electron · React · Redux · Node.js · C# .NET",
   },
   {
@@ -108,7 +108,7 @@ export const stack: StackGroup[] = [
   {
     title: "Backend and architecture",
     items:
-      "TypeScript, Node.js, NestJS, Fastify, Express, event-driven systems, bounded contexts",
+      "TypeScript, Node.js, NestJS, Fastify, Express, Keycloak (SAML SSO), event-driven systems, bounded contexts",
   },
   {
     title: "Cloud and infrastructure",
@@ -118,7 +118,7 @@ export const stack: StackGroup[] = [
   {
     title: "AI",
     items:
-      "Claude Code, GitHub Copilot (including custom skills), Codex. Building with Hermes Agent",
+      "Claude Code, GitHub Copilot (including custom skills), Codex",
   },
   {
     title: "Quality and delivery",
@@ -131,5 +131,5 @@ export const stack: StackGroup[] = [
 export const sideProjectStack: StackGroup = {
   title: "In side projects",
   items:
-    "Hono, Tailwind CSS, Turso (SQLite), Drizzle, Firestore, Netlify",
+    "Hono, Tailwind CSS, Turso (SQLite), Drizzle, Firestore, Netlify, Hermes Agent",
 };
