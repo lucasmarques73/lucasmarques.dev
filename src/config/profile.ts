@@ -4,7 +4,8 @@
  */
 
 export const profile = {
-  eyebrow: "Senior Software Engineer · Brazil, remote",
+  role: "Senior Software Engineer",
+  location: "Brazil, remote",
   headline: "Backend systems that stay reliable at scale.",
   intro:
     "I'm Lucas Marques. For 8+ years I have built cloud-native applications with Node.js, TypeScript and AWS, designing distributed and event-driven systems. My current focus is backend and software architecture, and I'm exploring AI agents.",
