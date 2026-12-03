@@ -24,16 +24,16 @@ Experienced in event-driven architectures, CI/CD, Infrastructure as Code and aut
 ## Technical Skills
 
 **Programming Languages:** TypeScript, JavaScript  
-**Backend:** Node.js, NestJS, Fastify, Express, Keycloak (SAML SSO)  
+**Backend:** Node.js, NestJS, Fastify, Express, REST APIs, event-driven architecture  
+**Identity & Access:** Keycloak, SAML SSO  
 **Cloud & Infrastructure:** AWS (Lambda, SQS, SNS, ECS, S3), Terraform, Docker  
 **Databases:** PostgreSQL, DynamoDB, MySQL, Redis  
-**Frontend:** React, Next.js, TanStack Query, Orval  
-**CI/CD:** GitHub Actions, GitLab CI, CircleCI  
 **Observability:** Datadog  
+**CI/CD:** GitHub Actions, GitLab CI, CircleCI, Jenkins  
 **Testing:** Jest, Vitest, React Testing Library, TDD  
-**AI:** Claude Code, GitHub Copilot (including custom skills), Codex  
-**In side projects:** Hono, Tailwind CSS, Turso (SQLite), Drizzle, Firestore, Netlify  
-**Methodologies:** Scrum, Kanban
+**Frontend:** React, Next.js, TanStack Query, Orval  
+**AI:** Claude Code, GitHub Copilot (custom skills), Codex  
+**In side projects:** Hono, Tailwind CSS, Turso (SQLite), Drizzle, Firestore, Netlify, Hermes Agent
 
 ## Professional Experience
 
