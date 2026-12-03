@@ -24,7 +24,7 @@ Experienced in event-driven architectures, CI/CD, Infrastructure as Code and aut
 ## Technical Skills
 
 **Programming Languages:** TypeScript, JavaScript  
-**Backend:** Node.js, NestJS, Fastify, Express  
+**Backend:** Node.js, NestJS, Fastify, Express, Keycloak (SAML SSO)  
 **Cloud & Infrastructure:** AWS (Lambda, SQS, SNS, ECS, S3), Terraform, Docker  
 **Databases:** PostgreSQL, DynamoDB, MySQL, Redis  
 **Frontend:** React, Next.js, TanStack Query, Orval  
@@ -50,6 +50,7 @@ Brazil - Remote
 São Paulo, Brazil
 
 - Rebuilt the email pipeline with the team, moving from workers in pods to AWS Lambda and scaling from about 400k to over 800k emails per day.
+- Helped build a unified login experience with Keycloak across Gupy and two acquired companies, migrating all customer accounts to Keycloak and supporting SAML SSO for dozens of enterprise customers.
 - Helped reduce duplicate messages during reprocessing by using idempotency keys.
 - Built Datadog dashboards and alarms to monitor queues, DLQs and service health.
 - Joined as a mid-level engineer and was promoted to senior in Nov 2023.
