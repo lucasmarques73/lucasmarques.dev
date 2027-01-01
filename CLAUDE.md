@@ -1,6 +1,6 @@
 # lucasmarques.dev
 
-Site pessoal de Lucas Marques: Next.js 14 (App Router) + Tailwind, conteúdo em Markdown.
+Site pessoal de Lucas Marques: Next.js 16 (App Router) + Tailwind, conteúdo em Markdown.
 
 ## Mapa do código
 

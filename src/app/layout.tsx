@@ -25,6 +25,8 @@ export default function RootLayout({
   return (
     <html
       lang={siteConfig.locale}
+      // Troca de página vai direto ao topo; só as âncoras rolam suavemente.
+      data-scroll-behavior="smooth"
       className={`${GeistSans.variable} ${GeistMono.variable}`}
     >
       <body className="flex min-h-screen flex-col">

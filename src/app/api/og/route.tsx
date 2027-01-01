@@ -1,7 +1,7 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/config/site";
-
-export const runtime = "edge";
 
 /**
  * O ImageResponse não lê variáveis CSS. Estes valores repetem os tokens
@@ -17,14 +17,15 @@ const MAX_TITLE_LENGTH = 140;
 
 /** Imagem social: /api/og?title=<título>. */
 export async function GET(request: Request) {
-  const { searchParams, origin } = new URL(request.url);
+  const { searchParams } = new URL(request.url);
   const title = (searchParams.get("title") || siteConfig.name).slice(
     0,
     MAX_TITLE_LENGTH
   );
 
-  const fontData = await fetch(`${origin}/fonts/Geist-SemiBold.ttf`).then(
-    (res) => res.arrayBuffer()
+  // Lida do disco: nos previews da Vercel, buscar por HTTP cai na tela de login.
+  const fontData = await readFile(
+    join(process.cwd(), "public/fonts/Geist-SemiBold.ttf")
   );
 
   return new ImageResponse(

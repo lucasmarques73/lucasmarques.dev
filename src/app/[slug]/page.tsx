@@ -16,7 +16,7 @@ import {
 import { buildMetadata } from "@/lib/metadata";
 
 type PostPageProps = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
 // Só os posts de /markdown/posts existem; qualquer outro caminho é 404.
@@ -26,8 +26,11 @@ export function generateStaticParams() {
   return getPostSummaries().map(({ slug }) => ({ slug }));
 }
 
-export function generateMetadata({ params }: PostPageProps): Metadata {
-  const post = getPostSummary(params.slug);
+export async function generateMetadata({
+  params,
+}: PostPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPostSummary(slug);
   if (!post) notFound();
 
   return buildMetadata({
@@ -66,7 +69,8 @@ function AdjacentPost({
 }
 
 export default async function PostPage({ params }: PostPageProps) {
-  const post = await getPost(params.slug);
+  const { slug } = await params;
+  const post = await getPost(slug);
   if (!post) notFound();
 
   // Lista ordenada do mais novo para o mais antigo.
