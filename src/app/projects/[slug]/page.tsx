@@ -12,7 +12,7 @@ import {
 import { buildMetadata } from "@/lib/metadata";
 
 type ProjectPageProps = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
 export const dynamicParams = false;
@@ -21,8 +21,11 @@ export function generateStaticParams() {
   return getProjectSummaries().map(({ slug }) => ({ slug }));
 }
 
-export function generateMetadata({ params }: ProjectPageProps): Metadata {
-  const project = getProjectSummary(params.slug);
+export async function generateMetadata({
+  params,
+}: ProjectPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProjectSummary(slug);
   if (!project) notFound();
 
   return buildMetadata({
@@ -33,7 +36,8 @@ export function generateMetadata({ params }: ProjectPageProps): Metadata {
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
-  const project = await getProject(params.slug);
+  const { slug } = await params;
+  const project = await getProject(slug);
   if (!project) notFound();
 
   return (

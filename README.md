@@ -1,8 +1,10 @@
 # lucasmarques.dev
 
-Site pessoal e blog de Lucas Marques. Next.js 14 (App Router), Tailwind CSS e conteúdo em Markdown.
+Site pessoal e blog de Lucas Marques. Next.js 16 (App Router), Tailwind CSS e conteúdo em Markdown.
 
 ## Desenvolvimento
+
+Requer Node.js 20.19+, 22.13+ ou 24+.
 
 ```bash
 npm install
