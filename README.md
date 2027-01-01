@@ -4,6 +4,8 @@ Site pessoal e blog de Lucas Marques. Next.js 16 (App Router), Tailwind CSS e co
 
 ## Desenvolvimento
 
+Requer Node.js 20.19+, 22.13+ ou 24+.
+
 ```bash
 npm install
 npm run dev     # http://localhost:3000
